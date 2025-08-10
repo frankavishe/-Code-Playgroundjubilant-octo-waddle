@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Code Playground</title>
+  <style>
+    body{font-family:system-ui;margin:0;height:100vh;display:flex;flex-direction:column}
+    header{background:#111827;color:#fff;padding:.75rem}
+    .split{display:flex;flex:1;gap:8px;padding:8px}
+    textarea{width:33%;height:100%;resize:none;padding:8px;border-radius:8px;border:1px solid #e5e7eb;font-family:monospace}
+    iframe{flex:1;border-radius:8px;border:1px solid #e5e7eb}
+    .controls{display:flex;gap:8px}
+    button{padding:.5rem 1rem}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>Code Playground</div>
+      <div class="controls"><button id="run">Run</button><button id="reset">Reset</button></div>
+    </div>
+  </header>
+  <div class="split">
+    <textarea id="html" placeholder="<!-- HTML -->"><!doctype html>
+<html><body><h1>Hello from the playground</h1></body></html></textarea>
+    <textarea id="css" placeholder="/* CSS */">body{font-family:Arial;}</textarea>
+    <textarea id="js" placeholder="// JS">console.log('hello')</textarea>
+    <iframe id="output"></iframe>
+  </div>
+
+  <script>
+    const run = ()=>{
+      const html = document.getElementById('html').value;
+      const css = '<style>'+document.getElementById('css').value+'</style>';
+      const js = '<script>'+document.getElementById('js').value+'<\\/script>';
+      const iframe = document.getElementById('output');
+      iframe.srcdoc = html + css + js;
+    }
+    document.getElementById('run').onclick=run;
+    document.getElementById('reset').onclick=()=>{document.getElementById('html').value='<!doctype html>\n<html><body><h1>Hello</h1></body></html>';document.getElementById('css').value='body{font-family:Arial;}';document.getElementById('js').value='';run();}
+    run();
+  </script>
+</body>
+</html>
